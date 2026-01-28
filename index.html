@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Princesa ❤️</title>
+    <style>
+        :root {
+            --bg-color: #0b0e21;
+            --heart-color: #a855f7; /* Morado Rapunzel */
+            --text-glass: rgba(255, 255, 255, 0.15);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Estrellas */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Linternas Flotantes (Rapunzel) */
+        .lantern {
+            position: absolute;
+            bottom: -50px;
+            width: 30px;
+            height: 40px;
+            background: rgba(255, 215, 0, 0.7);
+            border-radius: 5px;
+            box-shadow: 0 0 15px 5px rgba(255, 165, 0, 0.5);
+            animation: rise 15s infinite ease-in;
+            z-index: 1;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Corazón Morado Central */
+        .heart-container {
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .main-heart {
+            width: 160px;
+            fill: var(--heart-color);
+            filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.8));
+            animation: pulse 1.5s infinite;
+            transition: transform 0.3s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Mensajes Dedicatoria */
+        .message {
+            position: absolute;
+            background: rgba(168, 85, 247, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            pointer-events: none;
+            z-index: 100;
+            animation: floatMessage 4s forwards ease-out;
+        }
+
+        @keyframes floatMessage {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            20% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+            100% { opacity: 0; transform: translate(var(--mx), var(--my)) scale(1.2); }
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: 30px;
+            color: white;
+            opacity: 0.6;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <div class="stars" id="starField"></div>
+    
+    <div class="heart-container" id="heart">
+        <svg class="main-heart" viewBox="0 0 32 32">
+            <path d="M16 28.5L14.1 26.6C7.3 20.5 2.8 16.4 2.8 11.5 2.8 7.5 5.9 4.4 10 4.4c2.3 0 4.5 1.1 5.9 2.8 1.4-1.7 3.6-2.8 5.9-2.8 4.1 0 7.2 3.1 7.2 7.1 0 4.9-4.5 9-11.3 15.1L16 28.5z"/>
+        </svg>
+    </div>
+
+    <div class="instruction">Toca el corazón para escuchar nuestra canción</div>
+
+    <audio id="musica" loop>
+        <source src="https://files.catbox.moe/kwa956.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const heart = document.getElementById('heart');
+        const audio = document.getElementById('musica');
+        const starField = document.getElementById('starField');
+
+        const frases = [
+            "Te amo y más... ❤️",
+            "Eres mi hogar y mi aventura 🏰",
+            "Mi vida empezó contigo ✨",
+            "Veo en ti la luz 🕯️",
+            "Eres mi sueño hecho realidad 👸",
+            "Siempre juntos, mi niña 💖",
+            "Te dedico cada latido de mi corazón",
+            "Eres la mujer más hermosa del mundo 😍"
+        ];
+
+        // Crear linternas de Rapunzel
+        function createLantern() {
+            const lantern = document.createElement('div');
+            lantern.className = 'lantern';
+            lantern.style.left = Math.random() * 100 + 'vw';
+            lantern.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            lantern.style.width = (Math.random() * 20 + 20) + 'px';
+            lantern.style.height = (parseFloat(lantern.style.width) * 1.3) + 'px';
+            starField.appendChild(lantern);
+            setTimeout(() => lantern.remove(), 20000);
+        }
+        setInterval(createLantern, 800);
+
+        // Activar música al primer clic
+        function playMusic() {
+            audio.play().catch(e => console.log("Esperando interacción..."));
+        }
+
+        // Click en el corazón
+        heart.addEventListener('click', (e) => {
+            playMusic();
+            const msg = document.createElement('div');
+            msg.className = 'message';
+            msg.textContent = frases[Math.floor(Math.random() * frases.length)];
+            
+            msg.style.left = e.clientX + 'px';
+            msg.style.top = e.clientY + 'px';
+
+            const mx = (Math.random() - 0.5) * 300;
+            const my = -200 - (Math.random() * 200);
+            msg.style.setProperty('--mx', `${mx}px`);
+            msg.style.setProperty('--my', `${my}px`);
+
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 4000);
+        });
+
+        // Crear estrellas de fondo
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = '2px';
+            star.style.height = '2px';
+            star.style.backgroundColor = 'white';
+            star.style.opacity = Math.random();
+            starField.appendChild(star);
+        }
+    </script>
+</body>
+</html>
